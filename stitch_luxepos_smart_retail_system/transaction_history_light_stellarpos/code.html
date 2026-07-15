@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LuxePoint POS - Transaction History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#86948a",
+                        "on-surface-variant": "#bbcabf",
+                        "surface-dim": "#0b1326",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary": "#b7c8e1",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#4edea3",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#472a00",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "primary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#2d3449",
+                        "primary": "#4edea3",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#213145",
+                        "on-primary-container": "#00422b",
+                        "tertiary-container": "#94a4bd",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-container-high": "#222a3d",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#5b3800",
+                        "inverse-primary": "#006c49",
+                        "on-primary-fixed": "#002113",
+                        "outline-variant": "#3c4a42",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed-variant": "#005236",
+                        "background": "#0b1326",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#2a3a4f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-primary": "#003824",
+                        "secondary": "#ffb95f",
+                        "surface-bright": "#31394d",
+                        "secondary-container": "#ee9800",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "primary-container": "#10b981",
+                        "on-background": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "sidebar-width": "320px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "numeral-xl": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-price": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "numeral-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-price": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(187, 202, 191, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(187, 202, 191, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-body-md selection:bg-primary/30 antialiased overflow-hidden flex">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-container-padding h-touch-target-min bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm hidden md:flex">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">LuxePoint POS</span>
+</div>
+<div class="flex items-center bg-slate-100 rounded-full px-4 py-2 border border-slate-200 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-slate-500 mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-slate-900 placeholder:text-slate-500 w-64 font-body-md text-body-md focus:ring-0 p-0" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors active:scale-95 text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors active:scale-95 text-slate-500">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors active:scale-95 text-slate-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="ml-4 w-10 h-10 rounded-full overflow-hidden border border-slate-200 shrink-0">
+<img alt="Cashier profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a cashier or store manager in a softly lit, premium retail environment. The lighting is cinematic and flattering, highlighting a clean, modern uniform. The overall aesthetic is high-end and sophisticated, matching a luxury brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR41_G82LYbvVtMBW9H-LSEO1--jaXgLYa98ztV8Q9SMG4w6hpWDKXzw8r9gkt8PLcDi_Pqqzvl2CfYy_YWtxsDiV__MDiO_Sf7ZYWNNgsg4P6l5dQxrsGxHuoCMWP0pFvCmn4NBG4NVgSpXXuoHF7d-bn8dJynUGQmbvD635VgjWtgb5IoVzM8rCE2r2c1vWLGmsGJ8EQKjaLcQX9w-CCJyeQhppDMcSKlv7W6V6V2dxnDvsPdWNMEJt0TypEZFGdqb6eEakbBa-s"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 z-50 flex flex-col py-6 bg-white h-full w-sidebar-width border-r border-slate-200 shadow-xl hidden md:flex mt-[48px]">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 shrink-0">
+<img alt="Store Manager" class="w-full h-full object-cover" data-alt="A minimalist, abstract avatar representing a premium lounge or store manager. The image features smooth, dark geometric shapes with subtle emerald green accents in a high-contrast, modern aesthetic. The mood is professional and discreet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8WujgjJBDAy0hMi9dmqiEnhZGkDH35GkZGjoE6V5P2Z9Kb2hfpSf8LZ63hCuiyjI2TSVe9IgXsAZmEHPCwvwEV-PpYSpwxde_Ua4ueun8YYufSo_SE8GYJgqz6WSGLcoHwe7HyMroritDcm6_H1SkkemVJ-POismsM8gAnlYp7tL46DxnmSVBZs3yVA66Qz1O-wDSZlc8ztJbcfE8EX7N5apCS28xYsMfQqEJhjTqKlBw_9eDzYC1lF57oNnjFBeWb3fA9pDEztY3"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Premium Lounge</h2>
+<p class="font-body-md text-body-md text-slate-500">Shift: Morning</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-body-md text-body-md">Main POS</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="font-body-md text-body-md">Table Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg bg-primary/10 text-primary border-r-4 border-primary transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" data-weight="fill">receipt_long</span>
+<span class="font-body-md text-body-md font-bold">Transactions</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-body-md text-body-md">Menu</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body-md text-body-md">CRM</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-4 border-t border-slate-200 flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-4 px-4 h-touch-target-min rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-[0.98] duration-200 text-red-500" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-sidebar-width mt-[48px] h-[calc(100vh-48px)] overflow-y-auto p-container-padding bg-slate-50 relative z-0">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-slate-900 mb-1">Transaction History</h1>
+<p class="font-body-md text-body-md text-slate-500">Review and manage past orders.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="glass-panel flex items-center rounded-lg px-3 h-touch-target-min">
+<span class="material-symbols-outlined text-slate-500 mr-2" data-icon="calendar_today">calendar_today</span>
+<input class="bg-transparent border-none text-slate-900 outline-none focus:ring-0 p-0 font-body-md text-body-md w-36 cursor-pointer" type="date" value="2023-10-27"/>
+</div>
+<div class="glass-panel flex items-center rounded-lg px-3 h-touch-target-min">
+<span class="material-symbols-outlined text-slate-500 mr-2" data-icon="filter_list">filter_list</span>
+<select class="bg-transparent border-none text-slate-900 outline-none focus:ring-0 p-0 font-body-md text-body-md appearance-none cursor-pointer pr-4">
+<option class="bg-white" value="all">All Status</option>
+<option class="bg-white" value="completed">Completed</option>
+<option class="bg-white" value="refunded">Refunded</option>
+</select>
+</div>
+<button class="bg-primary text-white font-headline-md text-body-md px-6 h-touch-target-min rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    Export
+                </button>
+</div>
+</div>
+<!-- Transactions Grid / List (Bento-ish approach for lists) -->
+<div class="glass-panel rounded-xl overflow-hidden shadow-lg">
+<!-- Table Header -->
+<div class="grid grid-cols-6 gap-4 px-6 py-4 border-b border-slate-200 bg-white">
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">ID Transaksi</div>
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Waktu</div>
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider text-right">Total</div>
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Metode Bayar</div>
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Status</div>
+<div class="col-span-1 font-label-caps text-label-caps text-slate-500 uppercase tracking-wider text-right">Aksi</div>
+</div>
+<!-- Table Body -->
+<div class="flex flex-col bg-white">
+<!-- Row 1 -->
+<div class="grid grid-cols-6 gap-4 px-6 py-4 items-center border-b border-slate-100 hover:bg-slate-50 transition-colors group">
+<div class="col-span-1 font-body-md text-body-md text-slate-900 font-medium">#TRX-8924</div>
+<div class="col-span-1 font-body-md text-body-md text-slate-500">10:45 AM</div>
+<div class="col-span-1 font-numeral-xl text-body-lg text-primary text-right tracking-tight">Rp 450.000</div>
+<div class="col-span-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="credit_card">credit_card</span>
+<span class="font-body-md text-body-md text-slate-900">Card ending 4242</span>
+</div>
+<div class="col-span-1">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary/10 text-primary font-label-caps text-label-caps">
+                            Completed
+                        </span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-slate-500 hover:text-primary transition-colors flex items-center gap-1 font-body-md text-sm border border-slate-200 px-3 py-1.5 rounded-lg group-hover:border-primary/50 bg-slate-50" onclick="document.getElementById('receipt-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+                            Lihat Struk
+                        </button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-6 gap-4 px-6 py-4 items-center border-b border-slate-100 hover:bg-slate-50 transition-colors group">
+<div class="col-span-1 font-body-md text-body-md text-slate-900 font-medium">#TRX-8923</div>
+<div class="col-span-1 font-body-md text-body-md text-slate-500">10:12 AM</div>
+<div class="col-span-1 font-numeral-xl text-body-lg text-primary text-right tracking-tight">Rp 1.250.000</div>
+<div class="col-span-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-body-md text-body-md text-slate-900">QRIS</span>
+</div>
+<div class="col-span-1">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary/10 text-primary font-label-caps text-label-caps">
+                            Completed
+                        </span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-slate-500 hover:text-primary transition-colors flex items-center gap-1 font-body-md text-sm border border-slate-200 px-3 py-1.5 rounded-lg group-hover:border-primary/50 bg-slate-50">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+                            Lihat Struk
+                        </button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-6 gap-4 px-6 py-4 items-center border-b border-slate-100 hover:bg-slate-50 transition-colors group">
+<div class="col-span-1 font-body-md text-body-md text-slate-900 font-medium">#TRX-8922</div>
+<div class="col-span-1 font-body-md text-body-md text-slate-500">09:30 AM</div>
+<div class="col-span-1 font-numeral-xl text-body-lg text-slate-400 text-right tracking-tight line-through">Rp 320.000</div>
+<div class="col-span-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md text-slate-900">Cash</span>
+</div>
+<div class="col-span-1">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-red-100 text-red-600 font-label-caps text-label-caps">
+                            Refunded
+                        </span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-slate-500 hover:text-primary transition-colors flex items-center gap-1 font-body-md text-sm border border-slate-200 px-3 py-1.5 rounded-lg group-hover:border-primary/50 bg-slate-50">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+                            Lihat Struk
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-200 bg-white">
+<span class="font-body-md text-sm text-slate-500">Showing 1 to 3 of 124 entries</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-body-md text-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-500 hover:bg-slate-50 font-body-md text-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-500 hover:bg-slate-50 font-body-md text-sm">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-500 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Receipt Modal (Hidden by default) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center modal-overlay hidden opacity-0 transition-opacity duration-300" id="receipt-modal" style="opacity: 1;">
+<div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[921px]">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+<h3 class="font-headline-md text-headline-md text-slate-900">Receipt Details</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 text-slate-500 transition-colors" onclick="document.getElementById('receipt-modal').classList.add('hidden')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Receipt Content (Scrollable) -->
+<div class="p-6 overflow-y-auto flex-1 font-mono text-sm text-slate-500">
+<div class="text-center mb-6">
+<h4 class="font-headline-md text-lg text-slate-900 font-bold">LuxePoint Lounge</h4>
+<p>123 Premium Avenue, District 9</p>
+<p>Tax ID: 987-654-321</p>
+</div>
+<div class="flex justify-between mb-2">
+<span>Date: 27 Oct 2023 10:45</span>
+<span>#TRX-8924</span>
+</div>
+<div class="flex justify-between mb-6 pb-4 border-b border-dashed border-slate-300">
+<span>Cashier: Alex M.</span>
+<span>Table: 12</span>
+</div>
+<!-- Items -->
+<div class="flex flex-col gap-3 mb-6 pb-4 border-b border-dashed border-slate-300">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900">Truffle Fries</p>
+<p class="text-xs">1 x 85.000</p>
+</div>
+<span class="text-slate-900">85.000</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900">Wagyu Slider</p>
+<p class="text-xs">2 x 150.000</p>
+</div>
+<span class="text-slate-900">300.000</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-900">Artisan Cola</p>
+<p class="text-xs">1 x 65.000</p>
+</div>
+<span class="text-slate-900">65.000</span>
+</div>
+</div>
+<!-- Totals -->
+<div class="flex flex-col gap-2 mb-6">
+<div class="flex justify-between">
+<span>Subtotal</span>
+<span>450.000</span>
+</div>
+<div class="flex justify-between">
+<span>Tax (11%)</span>
+<span>49.500</span>
+</div>
+<div class="flex justify-between">
+<span>Service (5%)</span>
+<span>22.500</span>
+</div>
+<div class="flex justify-between mt-2 pt-2 border-t border-solid border-slate-300 font-bold text-lg text-primary">
+<span>Total</span>
+<span>Rp 522.000</span>
+</div>
+</div>
+<div class="text-center mt-8 pb-4">
+<p>Thank you for visiting.</p>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-4 border-t border-slate-200 flex justify-end gap-3 bg-slate-50">
+<button class="px-4 py-2 rounded-lg font-body-md border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors" onclick="document.getElementById('receipt-modal').classList.add('hidden')">
+                    Close
+                </button>
+<button class="px-4 py-2 rounded-lg font-body-md bg-primary text-white hover:bg-primary/90 flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="print">print</span>
+                    Print Copy
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Simple script to handle modal visibility for demonstration
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('receipt-modal');
+            // Hide it initially properly
+            modal.classList.add('hidden');
+            
+            // Add click listener to modal overlay to close when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body></html>

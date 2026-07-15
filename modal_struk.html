@@ -1,0 +1,207 @@
+<!-- Design System -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LuxePOS - Receipt</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#edeef0",
+                    "primary-fixed-dim": "#ffb688",
+                    "tertiary-fixed-dim": "#91ccff",
+                    "on-tertiary-fixed-variant": "#004b72",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#b61722",
+                    "on-tertiary-container": "#003c5d",
+                    "surface-tint": "#974900",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f3f4f6",
+                    "on-tertiary-fixed": "#001e31",
+                    "inverse-primary": "#ffb688",
+                    "on-secondary-fixed-variant": "#930013",
+                    "on-secondary-fixed": "#410004",
+                    "tertiary-fixed": "#cce5ff",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#dfc0af",
+                    "tertiary": "#006496",
+                    "inverse-on-surface": "#f0f1f3",
+                    "primary-fixed": "#ffdbc7",
+                    "surface-bright": "#f8f9fb",
+                    "on-primary-container": "#5e2b00",
+                    "surface-container-high": "#e7e8ea",
+                    "surface": "#f8f9fb",
+                    "primary-container": "#ff7f00",
+                    "on-surface": "#191c1e",
+                    "background": "#f8f9fb",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "outline": "#8b7263",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#733600",
+                    "on-surface-variant": "#584235",
+                    "secondary-fixed": "#ffdad7",
+                    "secondary-container": "#da3437",
+                    "surface-variant": "#e1e2e4",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#00abfe",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "on-primary": "#ffffff",
+                    "primary": "#974900",
+                    "on-primary-fixed": "#311300",
+                    "secondary-fixed-dim": "#ffb3ad"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target-min": "44px",
+                    "container-margin": "24px",
+                    "gutter": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "price-display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .thermal-edge {
+            background-image: radial-gradient(circle at 10px 0, transparent 10px, #ffffff 11px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            background-position: 0 100%;
+            padding-bottom: 20px;
+        }
+        .dotted-line {
+            border-bottom: 2px dotted theme('colors.surface-variant');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden font-body-md text-body-md">
+
+<!-- Modal Struk -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/60 backdrop-blur-[2px] p-4 sm:p-6" id="receipt-modal">
+<div class="relative w-full max-w-[400px] flex flex-col items-center">
+<button onclick="document.getElementById('receipt-modal').classList.add('hidden')" class="absolute -top-12 right-0 p-2 text-surface-container-lowest hover:text-white transition-colors bg-inverse-surface/40 rounded-full backdrop-blur-md">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+<div class="bg-surface-container-lowest w-full shadow-[0_12px_32px_rgba(0,0,0,0.15)] thermal-edge">
+<div class="px-8 pt-10 pb-6 flex flex-col gap-6">
+<div class="text-center flex flex-col gap-1 items-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-low mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">LuxePOS - Culinary Precision</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Jl. Rasa No. 1, Jakarta</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2">10 Okt 2023, 14:30</p>
+</div>
+<div class="dotted-line w-full"></div>
+<div class="flex flex-col gap-3 font-body-md text-body-md text-on-surface">
+<div class="flex justify-between items-start">
+<div class="flex-1 pr-4">
+<p class="font-semibold">Sate Kambing</p>
+<p class="text-on-surface-variant text-sm">x1</p>
+</div>
+<p class="font-semibold">30k</p>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex-1 pr-4">
+<p class="font-semibold">Ayam Panggang</p>
+<p class="text-on-surface-variant text-sm">x2</p>
+</div>
+<p class="font-semibold">100k</p>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex-1 pr-4">
+<p class="font-semibold">Milo</p>
+<p class="text-on-surface-variant text-sm">x1</p>
+</div>
+<p class="font-semibold">8k</p>
+</div>
+</div>
+<div class="dotted-line w-full"></div>
+<div class="flex flex-col gap-2 font-body-md text-body-md text-on-surface">
+<div class="flex justify-between items-center text-on-surface-variant">
+<p>Subtotal</p>
+<p>138k</p>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<p>Pajak (10%)</p>
+<p>13.8k</p>
+</div>
+<div class="flex justify-between items-center mt-2 font-price-display text-price-display text-primary">
+<p>Total Bayar</p>
+<p>151.8k</p>
+</div>
+</div>
+<div class="dotted-line w-full"></div>
+<div class="flex flex-col gap-1 font-body-md text-body-md text-on-surface-variant">
+<div class="flex justify-between items-center">
+<p>Tunai</p>
+<p>160k</p>
+</div>
+<div class="flex justify-between items-center">
+<p>Kembalian</p>
+<p>8.2k</p>
+</div>
+</div>
+<div class="mt-6 text-center">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Terima Kasih Atas Kunjungan Anda!</p>
+</div>
+</div>
+</div>
+<div class="mt-6 w-full flex gap-4 justify-center">
+<button class="px-6 py-3 bg-surface-container-lowest text-on-surface rounded-xl font-label-md text-label-md font-bold shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-2 border border-surface-container-highest">
+<span class="material-symbols-outlined">print</span>
+                    Print
+                </button>
+<button onclick="document.getElementById('receipt-modal').classList.add('hidden')" class="px-6 py-3 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-bold shadow-sm hover:bg-surface-tint transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">done</span>
+                    Selesai
+                </button>
+</div>
+</div>
+</div>
+
+<main class="flex-1 flex flex-col h-full relative z-0">
+<header class="flex justify-between items-center w-full px-container-margin h-touch-target-min bg-surface-container-lowest border-b border-surface-container-highest shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">LuxePOS</div>
+</header>
+<div class="flex-1 p-6 relative overflow-y-auto">
+<div class="absolute inset-0 bg-surface-container opacity-50 z-[-1]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCL0A1qQZTkLhjYsLrDn8tFMalHCUO0NoaqcsuHSvQ9U958US5xU1IrjA80mXYGB5sbUmktNVBgj-QZYH0W09Ahcd4BFWSN6LcrPKH1bxlqki7SNqkvMkpfpPJss_AXYwzWmgQ2252BaoFLniRAWL4DFhxdKdV32ZcpIye005SAXINDmkxuILiXXtcVoBmljJNjCYnyPLn7xN2HJ6UfcNn91jnQ574ojhSO92GcbpoRAoZlUtNwPF6COevvAxMx97JpujMGcNj3XbU')"></div>
+
+<!-- Ini bagian tombol untuk membuka modal, karena user tidak memasukkan layout utamanya secara utuh -->
+<div class="flex items-center justify-center h-full">
+    <button onclick="document.getElementById('receipt-modal').classList.remove('hidden')" class="px-8 py-4 bg-primary text-white rounded-xl text-xl font-bold shadow-lg hover:bg-surface-tint transition-transform active:scale-95">
+        Lihat Struk (Modal Preview)
+    </button>
+</div>
+
+</div>
+</main>
+</body>
+</html>

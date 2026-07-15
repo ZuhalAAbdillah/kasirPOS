@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Reports - LuxePoint POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#86948a",
+                        "on-surface-variant": "#bbcabf",
+                        "surface-dim": "#0b1326",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary": "#b7c8e1",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#4edea3",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#472a00",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "primary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#2d3449",
+                        "primary": "#4edea3",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#213145",
+                        "on-primary-container": "#00422b",
+                        "tertiary-container": "#94a4bd",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-container-high": "#222a3d",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#5b3800",
+                        "inverse-primary": "#006c49",
+                        "on-primary-fixed": "#002113",
+                        "outline-variant": "#3c4a42",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed-variant": "#005236",
+                        "background": "#0b1326",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#2a3a4f",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-primary": "#003824",
+                        "secondary": "#ffb95f",
+                        "surface-bright": "#31394d",
+                        "secondary-container": "#ee9800",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "primary-container": "#10b981",
+                        "on-background": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "sidebar-width": "320px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "numeral-xl": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-price": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "numeral-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-price": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8fafc; color: #0f172a; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-white h-full w-sidebar-width flex-col border-r border-slate-200 shadow-sm fixed left-0 top-0 bottom-0 z-50 py-6">
+<div class="px-container-padding mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+<img alt="Store Manager" class="w-full h-full object-cover" data-alt="A professional headshot of a luxury lounge store manager. High-end lighting, dark ambient background, wearing a neat uniform. The image conveys authority and efficiency in a high-end hospitality environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW0RSg7wlOEe-NAuAF93VAroJyzBPo8JXo3az8eemY70FhWyc33dMSeJKqiINwOZxCZEvf2NEYQhqC8aKsBDyw2w1TGtR8xwfmrhlVDvosMtS_vXhlpjnSJGvJFn2d8iYx9x-IcspQaf1ZoS78Wa76Ji0rVri6p6V7TG-r1lxGb33hFLnFOG6riz9Ui3Wvs6xgWePfggpmXZisidXjbXZSF_dqh3MJR5KxfuN1mQitRCpRJ2MkVcXSU1zZo16eNUTqxeDnflanWt4k"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-emerald-600 truncate">Premium Lounge</h2>
+<p class="font-body-md text-body-md text-slate-500">Shift: Morning</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-body-md text-body-md">Main POS</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-body-md text-body-md">Table Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md text-body-md">Transactions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-emerald-50 text-emerald-600 border-r-4 border-emerald-500 active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-body-md text-body-md font-bold">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-body-md text-body-md">Menu</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">CRM</span>
+</a>
+</div>
+<div class="px-4 mt-auto space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width min-h-screen">
+<!-- TopNavBar -->
+<header class="md:hidden bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm fixed top-0 left-0 w-full z-40 flex justify-between items-center px-container-padding h-touch-target-min">
+<div class="font-headline-md text-headline-md font-bold text-emerald-600 tracking-tight">LuxePoint POS</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-slate-200">
+<img alt="Cashier profile avatar" class="w-full h-full object-cover" data-alt="Small profile avatar of a cashier. Professional lighting, dark background, luxurious feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS9YgPWfEA4JSlwvJTwaYNDW1a9Uero4tboQZA6D_dDjn6wdFFcKU-VK6brFUBbfu32u1bM6wNiEXEw1pZIXmA70WKBSLhcwjzjjhbRc_u3xkDaSMPWc3IQWKcZjFD7FCkTsgRhF-f-qjJ4dwqg2hYEfwc97V1r1EVVjHJJAiKQOnHLUqLwExS_Gc7ZdEJeMN2uCmAhFi0-FWq44_BwhCXPcOdFyK9UpG53qdNHF0xhc6wgq05J1VJEL1KS0una1JFZq7t7-ixXmSB"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-6 md:p-8 pt-20 md:pt-8 overflow-y-auto overflow-x-hidden">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-slate-900">Financial Reports</h1>
+<p class="font-body-md text-body-md text-slate-500 mt-1">Today's Performance Overview</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 font-body-md text-body-md flex items-center gap-2 hover:bg-slate-50 transition-colors active:scale-[0.98] shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    Today
+                </button>
+<button class="px-4 py-2 rounded-lg bg-emerald-500 text-white font-body-md text-body-md font-semibold flex items-center gap-2 hover:bg-emerald-600 transition-colors active:scale-[0.98] shadow-md">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                    Export
+                </button>
+</div>
+</div>
+<!-- Summary Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Total Revenue -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-emerald-600">account_balance_wallet</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 text-[16px]">trending_up</span>
+</div>
+<span class="font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Total Revenue</span>
+</div>
+<div>
+<div class="font-numeral-xl text-numeral-xl text-slate-900 mb-1">$24,850.00</div>
+<div class="font-body-md text-body-md text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>12.5% vs yesterday</span>
+</div>
+</div>
+</div>
+<!-- Total Orders -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-orange-500">receipt_long</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 text-[16px]">shopping_bag</span>
+</div>
+<span class="font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Total Orders</span>
+</div>
+<div>
+<div class="font-numeral-xl text-numeral-xl text-slate-900 mb-1">342</div>
+<div class="font-body-md text-body-md text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>5.2% vs yesterday</span>
+</div>
+</div>
+</div>
+<!-- Average Order Value -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-blue-500">analytics</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-[16px]">calculate</span>
+</div>
+<span class="font-label-caps text-label-caps text-slate-500 uppercase tracking-wider">Avg Order Value</span>
+</div>
+<div>
+<div class="font-numeral-xl text-numeral-xl text-slate-900 mb-1">$72.66</div>
+<div class="font-body-md text-body-md text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">horizontal_rule</span>
+<span>0.0% vs yesterday</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts and Lists Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Line Chart -->
+<div class="glass-panel rounded-xl p-6 lg:col-span-2 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-slate-900">Daily Sales Trend</h3>
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-500">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 relative min-h-[250px] w-full flex items-end pt-10">
+<!-- Y-Axis -->
+<div class="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-slate-400 font-label-caps text-label-caps text-right pr-4 w-12 border-r border-slate-200">
+<span>$30k</span>
+<span>$20k</span>
+<span>$10k</span>
+<span>$0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute left-12 right-0 top-0 bottom-8 flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-300"></div>
+</div>
+<!-- SVG Chart -->
+<div class="absolute left-12 right-0 bottom-8 top-0">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#10b981" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<polygon fill="url(#chartGradient)" points="0,100 0,60 20,40 40,70 60,30 80,45 100,20 100,100"></polygon>
+<polyline fill="none" points="0,60 20,40 40,70 60,30 80,45 100,20" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<circle cx="20" cy="40" fill="#ffffff" r="3" stroke="#10b981" stroke-width="2"></circle>
+<circle cx="40" cy="70" fill="#ffffff" r="3" stroke="#10b981" stroke-width="2"></circle>
+<circle cx="60" cy="30" fill="#ffffff" r="3" stroke="#10b981" stroke-width="2"></circle>
+<circle cx="80" cy="45" fill="#ffffff" r="3" stroke="#10b981" stroke-width="2"></circle>
+<circle cx="100" cy="20" fill="#ffffff" r="3" stroke="#10b981" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- X-Axis -->
+<div class="absolute left-12 right-0 bottom-0 h-8 flex justify-between items-end text-slate-400 font-label-caps text-label-caps px-2">
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+<span>24:00</span>
+</div>
+</div>
+</div>
+<!-- Top 5 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-slate-900">Top 5 Items</h3>
+<span class="material-symbols-outlined text-emerald-600 text-[20px]">local_fire_department</span>
+</div>
+<div class="flex-1 flex flex-col gap-5">
+<!-- Item 1 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md text-slate-800 font-medium">Wagyu Tomahawk</span>
+<span class="font-body-md text-body-md text-slate-500">142 orders</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md text-slate-800 font-medium">Truffle Risotto</span>
+<span class="font-body-md text-body-md text-slate-500">98 orders</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-emerald-400 h-1.5 rounded-full" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md text-slate-800 font-medium">Lobster Thermidor</span>
+<span class="font-body-md text-body-md text-slate-500">75 orders</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-orange-400 h-1.5 rounded-full" style="width: 55%;"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md text-slate-800 font-medium">Signature Cocktails</span>
+<span class="font-body-md text-body-md text-slate-500">64 orders</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-orange-300 h-1.5 rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md text-slate-800 font-medium">Caviar Service</span>
+<span class="font-body-md text-body-md text-slate-500">41 orders</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-400 h-1.5 rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

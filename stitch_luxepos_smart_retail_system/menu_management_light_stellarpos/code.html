@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Menu - LuxePoint POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#4edea3",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary": "#003824",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-tint": "#4edea3",
+                        "on-background": "#dae2fd",
+                        "inverse-on-surface": "#283044",
+                        "surface-container": "#171f33",
+                        "outline-variant": "#3c4a42",
+                        "on-primary-fixed-variant": "#005236",
+                        "tertiary": "#b7c8e1",
+                        "secondary-container": "#ee9800",
+                        "on-tertiary-container": "#2a3a4f",
+                        "on-secondary-fixed": "#2a1700",
+                        "error-container": "#93000a",
+                        "on-secondary": "#472a00",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-fixed": "#ffddb8",
+                        "on-tertiary": "#213145",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#10b981",
+                        "surface-container-high": "#222a3d",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "background": "#0b1326",
+                        "surface-dim": "#0b1326",
+                        "on-secondary-container": "#5b3800",
+                        "secondary": "#ffb95f",
+                        "surface": "#0b1326",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-low": "#131b2e",
+                        "surface-bright": "#31394d",
+                        "primary": "#10b981", /* Adjusted for better contrast in light mode */
+                        "on-surface": "#dae2fd",
+                        "on-surface-variant": "#bbcabf",
+                        "on-primary-fixed": "#002113",
+                        "inverse-primary": "#006c49",
+                        "outline": "#86948a",
+                        "surface-variant": "#2d3449",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#6ffbbe",
+                        "tertiary-container": "#94a4bd",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-primary-container": "#00422b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "sidebar-width": "320px",
+                        "unit": "8px",
+                        "touch-target-min": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "numeral-xl": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-price": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "numeral-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-price": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        
+        .table-row-hover:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen bg-gray-50 text-gray-900">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-white h-full w-sidebar-width flex-col border-r border-gray-200 shadow-sm fixed left-0 top-0 bottom-0 z-50 py-6">
+<!-- Header -->
+<div class="px-6 mb-8">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0">
+<img alt="Store Manager" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling store manager in a high-end luxury retail environment. Soft, cinematic lighting highlights their features against a blurred, sophisticated modern minimalist interior background with subtle glass elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ54Ce4Od6c9RRqm3vDbCTEf746DIus7XOz2ATpZj1CPUO0jcVJ62nR64PZ6O6tYanAbOAfL6Wxga3h3a1MGecYjgDg_nsi5oQ9w2IpQvKq3wIgksPGjTHg-tjHmVmmol35iMoOO4SLbU_4OvAjb-HaodXAdYK3h7scKYQIDnWjNSG6pueYeBpzF3O2KsG7NdwhE4A1P6XNlI2JYpY2YtBY9EWjOuUcCO3mSPP9cYMNRTuypIJ3Mch4WB1gPQ4V3OhJ3TZkA1HeQvX"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Premium Lounge</h2>
+<p class="font-body-md text-body-md text-gray-500">Shift: Morning</p>
+</div>
+</div>
+<div class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-2">Navigation</div>
+</div>
+<!-- Tabs -->
+<ul class="flex flex-col flex-1 px-4 gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">point_of_sale</span>
+<span class="font-body-md text-body-md">Main POS</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">layers</span>
+<span class="font-body-md text-body-md">Table Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+<span class="font-body-md text-body-md">Transactions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE: Menu -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-emerald-50 text-emerald-600 border-r-4 border-emerald-500 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-body-md text-body-md font-bold">Menu</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-body-md text-body-md">CRM</span>
+</a>
+</li>
+</ul>
+<!-- Footer -->
+<div class="px-4 mt-auto">
+<div class="w-full h-[1px] bg-gray-200 mb-4"></div>
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[320px] min-h-screen relative overflow-y-auto">
+<!-- TopAppBar -->
+<header class="bg-white/90 backdrop-blur-xl docked full-width top-0 border-b border-gray-200 shadow-sm fixed top-0 left-0 w-full z-40 flex justify-between items-center px-container-padding h-touch-target-min md:pl-[calc(320px+24px)] md:w-full">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">LuxePoint POS</span>
+<div class="hidden sm:flex bg-gray-100 border border-gray-200 rounded-full px-4 py-1.5 items-center gap-2 focus-within:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-gray-500 text-sm">search</span>
+<input class="bg-transparent border-none text-sm text-gray-900 focus:ring-0 w-48 placeholder-gray-500" placeholder="Search menu..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-gray-200">
+<img alt="Cashier profile avatar" class="w-full h-full object-cover" data-alt="Close up profile picture of a young professional cashier in a dark modern setting. Clean, high contrast lighting highlighting a subtle smile, wearing a sleek black uniform with a subtle green accent pin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUTVBwt2VLmwYRoMIB8z335eI-sd47q20rvRy6kcwnV7XIVoODKQKnOR3HiKnkaxHI6RhL55XCvu17yYgK2O3sfyNmlCUSW6FedqVXKB550oeA_l3SDdZsBuA797TKrAasPfkxxWpLK88epc-DOszNiL0Y6vC2Pa4wWd9XwCD0nCvCaAs3IrZtSuxdq32mlDaGJqTpMUm8r0mxwH05hYyWeDmvGCD_Jpbat98VhIvD2iR1791_uU1wg2r0JOrozHgNDzqmDMW0VQHj"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-[80px] p-container-padding max-w-7xl mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-gray-900 mb-1">Menu Management</h1>
+<p class="font-body-md text-body-md text-gray-600">Manage your inventory, prices, and availability.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 h-[48px] rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 bg-white transition-colors active:scale-[0.98] font-body-md shadow-sm">
+<span class="material-symbols-outlined">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-6 h-[48px] rounded-lg bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-colors active:scale-[0.98] shadow-md font-body-md">
+<span class="material-symbols-outlined">add</span>
+                        Tambah Menu Baru
+                    </button>
+</div>
+</div>
+<!-- Bento Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl text-emerald-500">inventory_2</span>
+</div>
+<p class="font-label-caps text-label-caps text-gray-500 uppercase tracking-wider mb-2">Total Items</p>
+<p class="font-numeral-xl text-numeral-xl text-gray-900">248</p>
+</div>
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group border-l-4 border-l-emerald-500">
+<div class="absolute top-0 right-0 p-4 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl text-emerald-500">check_circle</span>
+</div>
+<p class="font-label-caps text-label-caps text-gray-500 uppercase tracking-wider mb-2">In Stock</p>
+<p class="font-numeral-xl text-numeral-xl text-emerald-600">235</p>
+</div>
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden group border-l-4 border-l-red-500">
+<div class="absolute top-0 right-0 p-4 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl text-red-500">warning</span>
+</div>
+<p class="font-label-caps text-label-caps text-gray-500 uppercase tracking-wider mb-2">Out of Stock</p>
+<p class="font-numeral-xl text-numeral-xl text-red-600">13</p>
+</div>
+</div>
+<!-- Inventory Table Data Component -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 p-4 border-b border-gray-200 bg-gray-50/80 font-label-caps text-label-caps text-gray-500 uppercase tracking-widest sticky top-0 z-10">
+<div class="col-span-4 pl-2">Product</div>
+<div class="col-span-2">Category</div>
+<div class="col-span-2 text-right">Price</div>
+<div class="col-span-2 text-center">Status</div>
+<div class="col-span-2 text-right pr-2">Actions</div>
+</div>
+<!-- Table Body (List) -->
+<div class="flex flex-col bg-white">
+<!-- Item 1 -->
+<div class="grid grid-cols-12 gap-4 p-4 items-center border-b border-gray-100 table-row-hover transition-colors">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A beautifully plated artisanal avocado toast on dark sourdough bread, garnished with microgreens and a perfectly poached egg. Photographed top-down on a dark slate surface, moody lighting emphasizing textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4NXzYStsQtT6FeYIg0gr4hcA2bDHrycvzRv_sdWPpE2ubx41836uiIZ-MJIMTV-xQFNrCEArITgiP0E2MR-vb3st1throgMi0znsmYaArbcSg6guc56Znwdd_pbqqTzgP8LhXjqCgGlZ4gFjfVvQSGP9M1cMLqOKmPrY199jr-S630KgXdNiJI2r15G8S4Ufv2mvJeVq27hLmNPnMEh70C4h8Uv35xDC1CsuhCldbA-8-btF52WmefMqQysf6MB0Ba_rYeL6iFx-w"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-gray-900">Artisan Avocado Toast</h3>
+<p class="text-xs text-gray-500">SKU: BRK-001</p>
+</div>
+</div>
+<div class="col-span-2 flex items-center">
+<span class="px-2 py-1 rounded text-xs bg-blue-50 text-blue-700 border border-blue-200">Breakfast</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-numeral-xl text-lg text-gray-900">
+                            $14.00
+                        </div>
+<div class="col-span-2 flex justify-center items-center">
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 left-0 transition-all duration-300" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer border border-gray-300" for="toggle1"></label>
+</div>
+<span class="text-xs text-emerald-600 font-bold">In Stock</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-12 gap-4 p-4 items-center border-b border-gray-100 table-row-hover transition-colors">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern glass cup filled with layered matcha latte. The bottom layer is creamy white milk, blending upwards into vibrant green matcha. Placed on a matte black coaster in a dimly lit, high-end cafe environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJRG-3LDEef5tq_lQP3d8wIyQ3B6gQiQEdb4xCg8I9xd4N2hEJHgOlPc19Aq0Xic5jNgwpqAcqcOH9nwl5q3b03NpURLFTQyKgoqaKKLpVKtMSihvv7lLjhsqVC7XtwY21zvYFYGQSk1gDkTmfcfYozl0mlFdabR6vJFYZDzqcZ1IV2DQy9Iis6dDmmOJKNkPLxIk6PUDCfwYA1nHKpz_XDQ2BcL9vvHF3PyeB96_GQk8HqPT3O9tp6gnZIp4PRjGqhRNnwSJZ82Qm"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-gray-900">Premium Matcha Latte</h3>
+<p class="text-xs text-gray-500">SKU: BEV-102</p>
+</div>
+</div>
+<div class="col-span-2 flex items-center">
+<span class="px-2 py-1 rounded text-xs bg-orange-50 text-orange-700 border border-orange-200">Beverages</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-numeral-xl text-lg text-gray-900">
+                            $6.50
+                        </div>
+<div class="col-span-2 flex justify-center items-center">
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 left-0 transition-all duration-300" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer border border-gray-300" for="toggle2"></label>
+</div>
+<span class="text-xs text-emerald-600 font-bold">In Stock</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 3 (Out of stock example) -->
+<div class="grid grid-cols-12 gap-4 p-4 items-center border-b border-gray-100 table-row-hover transition-colors opacity-70">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0 grayscale">
+<img class="w-full h-full object-cover" data-alt="A gourmet truffle mushroom burger on a toasted brioche bun, presented on a dark wooden cutting board. Dark, moody cinematic lighting accentuates the savory details of the melted cheese and premium ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-3C_c6n8pDu9MIvoIF7IGj24Qp018rx9XiwHUdWhmVtTWt7jq_FKKLCkRGy-6W7wuXUY2FyG0fMkKwKGCZ270GYPExt21JlkDyOh2VP6bjWPagZVlqoRk0vHTHGLaY60E0gBaTA-rjQGp_LZluzsOJZrLjOgOTUjDPV4kzmSbTBLjsxSAs8Fqu4nJL6--m_s_TsR-94jzx5oanUx7IMhJwnWvbdPESNbkcLS2l8u3T8noYLwOyk72am6S4-L5BPKbHt4hkAPqQQir"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-gray-900 line-through decoration-gray-400">Truffle Mushroom Burger</h3>
+<p class="text-xs text-red-600">SKU: LUN-045</p>
+</div>
+</div>
+<div class="col-span-2 flex items-center">
+<span class="px-2 py-1 rounded text-xs bg-emerald-50 text-emerald-700 border border-emerald-200">Lunch</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-numeral-xl text-lg text-gray-400">
+                            $18.00
+                        </div>
+<div class="col-span-2 flex justify-center items-center">
+<!-- Toggle Switch (Unchecked) -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-gray-200 border-4 border-gray-300 appearance-none cursor-pointer z-10 top-0 left-0 transition-all duration-300" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer border border-gray-300" for="toggle3"></label>
+</div>
+<span class="text-xs text-gray-500">Out of Stock</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="grid grid-cols-12 gap-4 p-4 items-center table-row-hover transition-colors">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A delicate slice of Basque burnt cheesecake served on a minimal matte black ceramic plate. A tiny gold fork rests nearby. The scene is lit with dramatic spotlighting in a dark, sophisticated environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaulI-MB_WTmoU8OVXYfiXmzSRxM4zc5hLVSNGxFDYAzVFSuqm3AwdhkRzKlwr-_PUeLMSZJWEu-aVT4EzvYm90cG71ebb7KaTSXLSFuy0aTe2DWfuSAotsimQg-wZIy_tgnk1aIHd-nhcSDWkVRG1afgYRvpaK3FnxRWzp241EL4g_RiDm9nrSh-m3AfrLRAM6OS4djX4rjEctOzfNe5tHV_4H_lplR-pNvl_gvgtuY5YJCgmhfZV-JCmO6NRzvqBOKXdNX9K2LS"/>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-gray-900">Basque Burnt Cheesecake</h3>
+<p class="text-xs text-gray-500">SKU: DSR-012</p>
+</div>
+</div>
+<div class="col-span-2 flex items-center">
+<span class="px-2 py-1 rounded text-xs bg-purple-50 text-purple-700 border border-purple-200">Dessert</span>
+</div>
+<div class="col-span-2 flex items-center justify-end font-numeral-xl text-lg text-gray-900">
+                            $9.00
+                        </div>
+<div class="col-span-2 flex justify-center items-center">
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 left-0 transition-all duration-300" id="toggle4" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer border border-gray-300" for="toggle4"></label>
+</div>
+<span class="text-xs text-emerald-600 font-bold">In Stock</span>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 border-t border-gray-200 bg-gray-50 flex justify-between items-center">
+<span class="text-xs text-gray-500">Showing 1 to 4 of 248 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded flex items-center justify-center border border-gray-200 text-gray-400 bg-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-emerald-500 text-white font-bold">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center border border-gray-200 bg-white text-gray-600 hover:bg-gray-100">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center border border-gray-200 bg-white text-gray-600 hover:bg-gray-100">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-gray-500">...</span>
+<button class="w-8 h-8 rounded flex items-center justify-center border border-gray-200 bg-white text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

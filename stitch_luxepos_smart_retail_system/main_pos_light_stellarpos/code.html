@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StellarPOS - Main POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#cbd5e1",
+                        "on-surface-variant": "#475569",
+                        "surface-dim": "#e2e8f0",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary": "#b7c8e1",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#4edea3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#410002",
+                        "surface-container": "#f1f5f9",
+                        "surface": "#ffffff",
+                        "primary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#cbd5e1",
+                        "primary": "#006c49",
+                        "inverse-surface": "#2e3135",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#002113",
+                        "tertiary-container": "#94a4bd",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-container-high": "#e2e8f0",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#2a1700",
+                        "inverse-primary": "#4edea3",
+                        "on-primary-fixed": "#002113",
+                        "outline-variant": "#e2e8f0",
+                        "on-surface": "#0f172a",
+                        "on-primary-fixed-variant": "#005236",
+                        "background": "#f8fafc",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#001a41",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-primary": "#ffffff",
+                        "secondary": "#7c5800",
+                        "surface-bright": "#ffffff",
+                        "secondary-container": "#ffdea5",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface-variant": "#e2e8f0",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "primary-container": "#6ffbbe",
+                        "on-background": "#0f172a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "sidebar-width": "320px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "numeral-xl": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-price": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "numeral-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-price": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .inner-glow { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05); }
+        .active-glow { box-shadow: 0 0 40px rgba(0, 108, 73, 0.2); }
+        /* Scrollbar styling for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.surface-container-highest'); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col font-body-md text-body-md bg-background antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-container-padding h-[72px] bg-surface/90 backdrop-blur-xl border-b border-black/5 shadow-sm">
+<div class="flex items-center gap-4">
+<img alt="LuxePoint POS Logo" class="h-10 w-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBldieyIFPMTFfSbZf155mhAeQ27TYctPiWn-K-YSJ2mDSXS5zyTQTMexJzEXG0Bbt2HkkrkMNSnlfYngt_xmZ_JoNASJ1frajtaPlbK5bdfqwyBHOMn5wrJC9s6GlbmUs-jLADrqZEQNfZ61ZM-HCLWTrK3yqoFy1EG944QK5JVW6e9XRvNnsr286ZgjJ7-PAqhB27oVa6a9w40tyRziK3MKs9yx5keUH3JwgId69OlafVpxC6Q9K8RSKtc0GedfcDV4iSUolJMUhb"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">LuxePoint POS</h1>
+</div>
+<div class="flex-1 max-w-xl mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-touch-target-min pl-12 pr-4 bg-surface-container-low border border-black/5 rounded-xl text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder:text-on-surface-variant" placeholder="Search menu items..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-touch-target-min w-touch-target-min rounded-full flex items-center justify-center text-on-surface-variant hover:bg-black/5 transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="h-touch-target-min w-touch-target-min rounded-full flex items-center justify-center text-on-surface-variant hover:bg-black/5 transition-colors active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="h-touch-target-min w-touch-target-min rounded-full flex items-center justify-center text-on-surface-variant hover:bg-black/5 transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 ml-4 rounded-full bg-surface-container-highest overflow-hidden border border-black/5 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a cashier avatar, well-lit, minimalist dark background, high resolution, soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQdXJ1QVsXrMA1Jz5UZfS0wVkg1ecI4W3orQxM43bguc_-cQosDjEQZ5PIi-H6rDDtWhga2PfKaZ2w_UJQsMdQ9ECjHsYqpWW13lv34x92ObdO9F47c6GDpsXENuro9Dn0-tIPTcWq5lEC1emZgUZJWHPZTNpsDgpxahsOZP7cUtyGppG3w2JpKXJFPYRrRjXUC_GQI__UR_rdHLyUIHPffPuaT4aH9pf6WxDpUrqg6TUy21EnlBaB1tGU-CAImY34eXcItGhTmlpg"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-[72px] h-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex h-full w-sidebar-width flex-col bg-surface border-r border-black/5 shadow-lg py-6 z-30">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="h-12 w-12 rounded-xl bg-surface-container-high overflow-hidden border border-black/5">
+<img class="w-full h-full object-cover" data-alt="Store Manager avatar portrait, professional attire, premium lighting, dark esthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwHt45Ltyqbst_BtE5_oGJyqJPzfALnJ-nAoI_zbeow8Zu-x1PBQhD4kExEIeJSwBsa9JbUtyVi2NUKrw0UL71gx3X5pHeQgB2kAQqa3cYlVJs2Z0H1sDodMvTcsS2HaWyqTueQplw-PYRJj9f03mPC5WIVhBU4IfvCcg5JB-m6snLwK8kmYcgKEt4harauaqgQbclRjIF90xc4Z0lh8RwsRAzNzRCuIRuNuSbn3J8Us7g582fHIjx8o2QBxJ-OUZsB1wcXnZpS3kW"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Premium Lounge</h2>
+<p class="text-sm text-on-surface-variant">Shift: Morning</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary/10 text-primary border-r-4 border-primary active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-medium">Main POS</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-medium">Table Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-medium">Transactions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-medium">Menu</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-medium">CRM</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-medium">Support</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-error hover:bg-error/10 transition-all active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+<!-- Product Catalog -->
+<section class="flex-1 flex flex-col h-full bg-background overflow-hidden p-6 gap-6">
+<!-- Filters -->
+<div class="flex items-center gap-4 overflow-x-auto pb-2 shrink-0 hide-scrollbar">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-medium whitespace-nowrap active:scale-95 transition-transform shadow-sm">All Items</button>
+<button class="px-6 py-2 rounded-full bg-surface text-on-surface border border-black/5 hover:bg-black/5 font-medium whitespace-nowrap active:scale-95 transition-transform shadow-sm">Food</button>
+<button class="px-6 py-2 rounded-full bg-surface text-on-surface border border-black/5 hover:bg-black/5 font-medium whitespace-nowrap active:scale-95 transition-transform shadow-sm">Beverages</button>
+<button class="px-6 py-2 rounded-full bg-surface text-on-surface border border-black/5 hover:bg-black/5 font-medium whitespace-nowrap active:scale-95 transition-transform shadow-sm">Snacks</button>
+</div>
+<!-- Product Grid -->
+<div class="flex-1 overflow-y-auto pb-24 md:pb-6">
+<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Sate Kambing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVvDRPP0isSqUkugZFpZjtlZqW0Nf-ef3gxKp7uqpZeIvWw2iADQxEjC2gj8ODk5W_Hkn-TZ7CRBApB4Fw57-2X8bfpS1cgocrshBvAwscm59TR18eB_qRAksjoOWMWy5cqG-vyTNrF63VdHGwg9-T-6QOJ1wX08UfenltJ_ApxB6JU7FOSwTxOTu7uR0RFpxr2G_xMY4E6zAfhrCRyEHpAYLeSzoJd9UBru1fdEYDaqkY0_wrzAD7-H4EwfGzRgjfezG5xL1fgsSF"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 45.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Sate Kambing Premium</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Food</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Ayam Panggang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIxbeVXHC15bksec08uGNuCFGBEvCb0NIrXTZmABa1WMz-I9NglArQmwCz64LAWUfHLirc-1LNMPJcFSRfvlVpSoOl7m1wmSsFJ2xn-NyDdzQA-r99ijtXoLBEp7QVqaqGTBEU_Nik7aTU0OCz6LtktJOrTwwal9Ro0XaMouU7g8pfpZoe1ErXB9Zj5SNMuCwhaZap-B5TLSHQJ78Ftg7CKxV5eFvW0W07Gi2GMHfQ-e5RgqIDQZh71qO0N7kk65K86sh7txsBSuvm"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 55.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Ayam Panggang</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Food</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col border-primary/30 active-glow shadow-sm">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Ayam Geprek" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5xGidq-D0loYkl-ZnnTGAMomAQRyN1sXcwHf-ldWQjNYslb2bAkoEC0M1PA-arq9DjdS6iEuHYNAAK1Jmh79rRgGh0LwtV6JDWwkeMhbGYBceO0uRJWqrz9yMreMqVEj-cdzfsHLDBc7PwvtuUoGKh8BD5dgfZ3LWkKhmr558_guUTFeqwQHLlB7p602bVOFsPRad-tymYo8JPPX_iocH7IGEJB4N-N3hhM3sp351_395D4KuFbJ_8bxdcTb-czq6o-iy4kB_Gr3w"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 30.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-primary/5">
+<h3 class="font-medium text-on-surface line-clamp-2">Ayam Geprek Sambal Matah</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">Food</span>
+<span class="material-symbols-outlined text-on-primary bg-primary rounded-full p-1" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Nasi Goreng" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh8A7mcQlti1JM0ncMcO4E921WtBxjIVENWN1hyAsR0KAFIe5m7KBs6pogIKVK3el6WcalkcwIZuiFsvLIgegmXH_AMzLDZH_nYm6VaFT2FzHD3FfxUckgxoS-qtejOd2U-Lsbvcp5PWMWxmqYQ4fZZQ1ddJpcUktL6j6yw56fCLHS5q6PWm6G_53NguK2EPZ09mNdR0lyJ_gOSdSdN9PoSwO_fX0WVKgxLRxrB7jtAkSTJkgw0oDJdBxhV7YiEZuzH-hpsYzzswnX"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 35.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Nasi Goreng Spesial</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Food</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Pecel Lele" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjVgqjlEGWrV4wp8lZw-NnZ5-XHUPfhRWHMsiHSM3hM9-oo_5iyM0KBBwrIgCwuJi5lyeiJzTz7r3biG78qn_ig0198fjRPaAncdbr-fsEleMRzvXK0DqkhLE83Nnf8kBv0MWODc8Mw0R22kMuLF4xTPFxr5sqkWcj2s7N1Ke20ApeXIbgEQl0FQLyAU9mZ3QrMJ6TT_G72n5Xb_CqlArLSnrrNRNClmn5EVbepu3QZ7ZsFc2XJCzHvPXuL6yiYdrCMu3GsiqFE9F"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 25.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Pecel Lele Komplit</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Food</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Es Kopi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZU_pXMMYMhIw1P9Ir706nbmMDdrJCuxsYA4UNSpT2aozVUl3wo-_971mdIubCUILmZ9DB1tgSyoafuE6I195Ndzy9OSZhTfLt8eYNYkVLkhluwRITunVgVQx4eHFCXWinhOQTaDkDiYpGkZGfmOJc6rHo-wTB7JW1hd008ZxG7f66Ypr2BmyQBZYP_H_zJQPvcxDLqRzZ0Z0EAAuYUAUiDtJby4kvCJbaCaX9JVqer--X-dAzKqZss3sYs28Zjogl85x3_6VaSNJS"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 28.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Es Kopi Susu Gula Aren</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Beverage</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 7 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col shadow-sm hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Es Teh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkW5An73j4QGd-CAd9tfoBzA5EG7iYcDtb16vj24eSJADV7dojOGhcxTPcpWGZ-ZryHx_MGq3LqbYUM8Fu39BmNGa8Xt5kcXfMCHZfofikyX34HuAIRi28vhF085SFqcHVHIAJZWv_8lANsCOYilpAT2Q1M6LOkchGFHxknfYAggHvYur4kVVmJ-_jukdClQixwQb_ZuWlCCSmTlCiKBy1IeOauM1u3KW0CpXXzy2GJEDLwsImQl7nW1nRmXT09RrLkF9DapB6FKrY"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 15.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-surface">
+<h3 class="font-medium text-on-surface line-clamp-2">Es Teh Lemon Mint</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Beverage</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-full p-1" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+</div>
+<!-- Product Card 8 -->
+<div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer active:scale-[0.98] transition-transform flex flex-col border-primary/30 active-glow shadow-sm">
+<div class="relative h-40 w-full overflow-hidden">
+<img alt="Air Mineral" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_qjtfSxN9v1dv07VG1MX0yjpu8bBpSCvY7ApjBfUxGpwQu7upfd2Fne8oC6kmxGm_hQ5EJzBtWY_qjH-N6tNdXDMoqXCsvpZ9JAotP809fju8UUU2ganRzTngjkYq0yWYGsRBZQ4ZkYOL4biWFy6AQOsYCcMVuWxPGn7MXV1cs4pRCn4SEjPLlAHgGwLw0bz7aHnqLg6XCekzlg19Kcx9qWtt5c2XSw_RCaSgfOY8yWUWf8Uhpy8u_w4c3KdRU_m3_Q8XuSG0Djl"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 shadow-sm">
+<span class="font-label-caps text-label-caps text-primary">Rp 10.000</span>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1 justify-between bg-primary/5">
+<h3 class="font-medium text-on-surface line-clamp-2">Premium Mineral Water</h3>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">Beverage</span>
+<span class="material-symbols-outlined text-on-primary bg-primary rounded-full p-1" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cart Sidebar -->
+<section class="w-full md:w-[400px] h-full bg-surface border-l border-black/5 flex flex-col z-20 shrink-0 transform transition-transform duration-300 shadow-xl">
+<!-- Cart Header -->
+<div class="p-6 border-b border-black/5 bg-surface-container-low">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Current Order</h2>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Order #1042</span>
+</div>
+<!-- Order Type Toggle -->
+<div class="flex p-1 bg-surface-container rounded-xl">
+<button class="flex-1 py-2 text-center rounded-lg bg-surface text-on-surface shadow-sm font-medium text-sm transition-all border border-black/5">Dine In</button>
+<button class="flex-1 py-2 text-center rounded-lg text-on-surface-variant hover:text-on-surface font-medium text-sm transition-all">Takeaway</button>
+</div>
+<div class="mt-4 flex gap-2">
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">table_restaurant</span>
+<input class="w-full h-10 pl-10 pr-3 bg-surface border border-black/10 rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Table No." type="text"/>
+</div>
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">person</span>
+<input class="w-full h-10 pl-10 pr-3 bg-surface border border-black/10 rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Pax" type="text"/>
+</div>
+</div>
+</div>
+<!-- Cart Items List -->
+<div class="flex-1 overflow-y-auto p-4 space-y-2 bg-background">
+<!-- Cart Item -->
+<div class="bg-surface rounded-xl p-3 flex gap-3 border border-black/5 shadow-sm">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Ayam Geprek" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5xGidq-D0loYkl-ZnnTGAMomAQRyN1sXcwHf-ldWQjNYslb2bAkoEC0M1PA-arq9DjdS6iEuHYNAAK1Jmh79rRgGh0LwtV6JDWwkeMhbGYBceO0uRJWqrz9yMreMqVEj-cdzfsHLDBc7PwvtuUoGKh8BD5dgfZ3LWkKhmr558_guUTFeqwQHLlB7p602bVOFsPRad-tymYo8JPPX_iocH7IGEJB4N-N3hhM3sp351_395D4KuFbJ_8bxdcTb-czq6o-iy4kB_Gr3w"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<h4 class="font-medium text-sm text-on-surface line-clamp-2">Ayam Geprek Sambal Matah</h4>
+<button class="text-error hover:text-error/70 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-medium text-primary text-sm">Rp 30.000</span>
+<div class="flex items-center gap-3 bg-surface-container rounded-lg border border-black/5 px-2 py-1">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="text-sm font-medium w-4 text-center">1</span>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item -->
+<div class="bg-surface rounded-xl p-3 flex gap-3 border border-black/5 shadow-sm">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Air Mineral" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_qjtfSxN9v1dv07VG1MX0yjpu8bBpSCvY7ApjBfUxGpwQu7upfd2Fne8oC6kmxGm_hQ5EJzBtWY_qjH-N6tNdXDMoqXCsvpZ9JAotP809fju8UUU2ganRzTngjkYq0yWYGsRBZQ4ZkYOL4biWFy6AQOsYCcMVuWxPGn7MXV1cs4pRCn4SEjPLlAHgGwLw0bz7aHnqLg6XCekzlg19Kcx9qWtt5c2XSw_RCaSgfOY8yWUWf8Uhpy8u_w4c3KdRU_m3_Q8XuSG0Djl"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<h4 class="font-medium text-sm text-on-surface line-clamp-2">Premium Mineral Water</h4>
+<button class="text-error hover:text-error/70 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-medium text-primary text-sm">Rp 20.000</span>
+<div class="flex items-center gap-3 bg-surface-container rounded-lg border border-black/5 px-2 py-1">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="text-sm font-medium w-4 text-center">2</span>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Footer & Checkout -->
+<div class="p-6 bg-surface border-t border-black/5 mt-auto">
+<div class="space-y-2 mb-4 text-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span>Rp 50.000</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Tax (11%)</span>
+<span>Rp 5.500</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Service (5%)</span>
+<span>Rp 2.500</span>
+</div>
+<div class="pt-2 mt-2 border-t border-black/10 flex justify-between items-end">
+<span class="text-on-surface font-medium">Grand Total</span>
+<span class="font-numeral-xl text-numeral-xl text-primary font-bold">Rp 58.000</span>
+</div>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-md active:scale-[0.98]" id="btn-checkout">
+<span class="material-symbols-outlined">payments</span>
+                        Pay Now
+                    </button>
+</div>
+</section>
+</main>
+</div>
+<!-- Modal overlay background (hidden by default) -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4" id="modal-overlay">
+<!-- Checkout Modal -->
+<div class="bg-surface w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row transform scale-95 opacity-0 transition-all duration-300 border border-black/5" id="checkout-modal">
+<!-- Payment Methods -->
+<div class="w-full md:w-1/3 bg-surface-container p-6 border-r border-black/5">
+<h3 class="font-headline-md text-headline-md mb-6 text-on-surface">Payment Method</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center gap-4 p-4 rounded-xl bg-primary/10 border border-primary text-primary active-glow transition-all">
+<span class="material-symbols-outlined text-2xl">qr_code_scanner</span>
+<span class="font-medium text-lg">QRIS</span>
+</button>
+<button class="w-full flex items-center gap-4 p-4 rounded-xl bg-surface border border-black/5 text-on-surface hover:bg-black/5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-2xl">payments</span>
+<span class="font-medium text-lg">Cash</span>
+</button>
+<button class="w-full flex items-center gap-4 p-4 rounded-xl bg-surface border border-black/5 text-on-surface hover:bg-black/5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-2xl">credit_card</span>
+<span class="font-medium text-lg">Card / EDC</span>
+</button>
+</div>
+<button class="w-full mt-8 py-3 rounded-xl border border-black/10 text-on-surface-variant hover:bg-black/5 transition-colors" id="btn-cancel-checkout">Cancel</button>
+</div>
+<!-- Payment Action Area (QRIS State) -->
+<div class="flex-1 p-8 flex flex-col items-center justify-center bg-surface relative">
+<div class="text-center mb-6">
+<p class="text-on-surface-variant mb-1">Total to Pay</p>
+<h2 class="font-numeral-xl text-numeral-xl text-primary font-bold">Rp 58.000</h2>
+</div>
+<div class="bg-white p-4 rounded-xl mb-8 border border-black/10 shadow-sm">
+<!-- Placeholder for QR Code -->
+<div class="w-48 h-48 bg-gray-100 rounded flex items-center justify-center border border-black/5">
+<span class="material-symbols-outlined text-black text-6xl">qr_code_2</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-center mb-8 animate-pulse">Waiting for customer to scan...</p>
+<!-- Simulate Success Button -->
+<button class="px-8 py-3 bg-surface-container border border-black/5 hover:bg-black/5 rounded-full text-on-surface transition-colors flex items-center gap-2 shadow-sm" id="btn-simulate-success">
+<span class="material-symbols-outlined text-sm">touch_app</span> Simulate Success
+                </button>
+</div>
+</div>
+<!-- Receipt Modal (Hidden initially) -->
+<div class="bg-surface w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl flex flex-col transform scale-95 opacity-0 hidden transition-all duration-300 border border-black/5" id="receipt-modal">
+<div class="p-6 bg-primary/10 flex flex-col items-center justify-center border-b border-primary/20">
+<div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 active-glow shadow-md">
+<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Payment Successful</h3>
+<p class="text-on-surface-variant text-sm mt-1">Order #1042 completed</p>
+</div>
+<div class="p-6 bg-surface">
+<div class="flex items-center gap-3 mb-6 justify-center">
+<img alt="Logo" class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBldieyIFPMTFfSbZf155mhAeQ27TYctPiWn-K-YSJ2mDSXS5zyTQTMexJzEXG0Bbt2HkkrkMNSnlfYngt_xmZ_JoNASJ1frajtaPlbK5bdfqwyBHOMn5wrJC9s6GlbmUs-jLADrqZEQNfZ61ZM-HCLWTrK3yqoFy1EG944QK5JVW6e9XRvNnsr286ZgjJ7-PAqhB27oVa6a9w40tyRziK3MKs9yx5keUH3JwgId69OlafVpxC6Q9K8RSKtc0GedfcDV4iSUolJMUhb"/>
+<span class="font-bold tracking-tight text-on-surface">LuxePoint POS</span>
+</div>
+<div class="border-t border-dashed border-black/20 py-4 my-4 space-y-2 text-sm text-on-surface-variant">
+<div class="flex justify-between"><span>1x Ayam Geprek</span><span>30.000</span></div>
+<div class="flex justify-between"><span>2x Mineral Water</span><span>20.000</span></div>
+</div>
+<div class="border-t border-dashed border-black/20 pt-4 text-sm">
+<div class="flex justify-between text-on-surface-variant mb-1"><span>Subtotal</span><span>50.000</span></div>
+<div class="flex justify-between text-on-surface-variant mb-1"><span>Tax &amp; Service</span><span>8.000</span></div>
+<div class="flex justify-between font-bold text-on-surface text-base mt-2"><span>Total</span><span>58.000</span></div>
+<div class="flex justify-between text-on-surface-variant mt-2"><span>Paid (QRIS)</span><span>58.000</span></div>
+</div>
+<div class="mt-8 flex gap-3">
+<button class="flex-1 py-3 rounded-xl border border-black/10 text-on-surface hover:bg-black/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">receipt</span> Print
+                    </button>
+<button class="flex-1 py-3 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-colors shadow-sm" id="btn-close-receipt">
+                        New Order
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Simple SPA / Modal Logic
+        const overlay = document.getElementById('modal-overlay');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const receiptModal = document.getElementById('receipt-modal');
+        
+        const btnCheckout = document.getElementById('btn-checkout');
+        const btnCancelCheckout = document.getElementById('btn-cancel-checkout');
+        const btnSimulateSuccess = document.getElementById('btn-simulate-success');
+        const btnCloseReceipt = document.getElementById('btn-close-receipt');
+
+        function openModal(modalEl) {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            modalEl.classList.remove('hidden');
+            // Small delay for transition
+            setTimeout(() => {
+                modalEl.classList.remove('scale-95', 'opacity-0');
+                modalEl.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal(modalEl, hideOverlay = true) {
+            modalEl.classList.remove('scale-100', 'opacity-100');
+            modalEl.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modalEl.classList.add('hidden');
+                if(hideOverlay) {
+                    overlay.classList.remove('flex');
+                    overlay.classList.add('hidden');
+                }
+            }, 300);
+        }
+
+        btnCheckout.addEventListener('click', () => {
+            openModal(checkoutModal);
+        });
+
+        btnCancelCheckout.addEventListener('click', () => {
+            closeModal(checkoutModal);
+        });
+
+        btnSimulateSuccess.addEventListener('click', () => {
+            // Switch from checkout to receipt
+            closeModal(checkoutModal, false);
+            setTimeout(() => {
+                openModal(receiptModal);
+            }, 300);
+        });
+
+        btnCloseReceipt.addEventListener('click', () => {
+            closeModal(receiptModal);
+            // Optional: logic to clear cart could go here
+        });
+
+    </script>
+</body></html>

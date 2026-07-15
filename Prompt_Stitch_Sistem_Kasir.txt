@@ -1,0 +1,61 @@
+Buatkan antarmuka (UI) untuk aplikasi kasir (Point of Sale / POS) berbasis web. Tolong eksplorasi desain visual dan tata letak (layout) yang paling modern, mewah, inovatif, dan intuitif (UX terbaik). Anda bebas penuh menentukan skema warna, tipografi, gaya komponen, maupun posisi elemen navigasi.
+
+[PENTING - VISUAL, LOGO & GAMBAR MENU]
+- Logo Aplikasi: Desain Logo untuk sistem kasir ini wajib berupa gambar/ikon ilustrasi yang premium dan estetik, bukan sekadar teks biasa.
+- Gambar Menu (WAJIB): Tolong generate SEMUA gambar realistis yang estetik dan beresolusi tinggi untuk setiap item menu makanan dan minuman (Sate Kambing, Ayam Panggang, Ayam Geprek, Nasi Goreng, Pecel Lele, Air Mineral, Milo, Chocolatos, Es Teh, Es Kopi) yang ada di dalam grid. Jangan ada satupun yang menggunakan placeholder kosong abu-abu; pastikan sistem memuat gambar-gambar menu ini secara nyata agar hasil akhir desain terlihat sangat meyakinkan.
+
+Berikut adalah fitur sistem dan logika yang HARUS diakomodasi dalam desain aplikasi ini (Single Page Application):
+
+1. Katalog Menu Utama (Product List)
+   - Sistem harus bisa me-render daftar produk makanan dan minuman dari sebuah Array/JSON.
+   - Setiap item produk minimal menampilkan: Gambar (harus menggunakan gambar hasil generate yang menarik), Nama Produk, dan Harga Jual.
+   - Terdapat trigger/interaksi untuk memasukkan item ke keranjang pesanan.
+   - Harus memiliki fitur Filter Kategori (contoh: Semua, Makanan, Minuman).
+   - Harus memiliki fungsionalitas Pencarian (Search bar) teks secara real-time.
+
+2. Pesanan Aktif / Keranjang (Active Cart / Bill)
+   - Harus dapat mengakomodasi daftar pesanan dengan jelas.
+   - Setiap baris item di keranjang memuat: Nama item, harga, dan fungsi pengubah kuantitas (+, -, atau input angka), serta opsi hapus item.
+   - Sistem menjumlahkan Grand Total belanjaan secara real-time.
+
+3. Panel Pembayaran (Checkout & Payment)
+   - Sediakan tombol-tombol visual pilihan metode pembayaran yang modern (misal: Tunai, QRIS, Kartu Debit, e-Wallet).
+   - Khusus untuk metode Tunai, sediakan Input Field (atau tombol pintasan cepat pecahan uang seperti Rp 20.000, Rp 50.000, Rp 100.000) agar kasir bisa memasukkan nominal uang yang dibayarkan pelanggan.
+   - Sistem otomatis menghitung dan menampilkan "Uang Kembalian".
+   - Terdapat pemicu utama (Primary Button) untuk "Bayar & Cetak Struk".
+
+4. Tanda Terima / Struk (Receipt)
+   - Ketika pembayaran selesai, sistem harus memunculkan bukti transaksi (bisa berupa Modal, Dialog, atau Slide-over).
+   - Struk memuat: Header Toko, Waktu Transaksi, Daftar Pembelian, Total, Tunai, Kembalian.
+   - Terdapat aksi untuk "Print" (memanggil fungsi window.print()) dan "Selesai/Tutup".
+
+5. Navigasi Global (Global Navigation)
+   - Sistem harus memiliki menu navigasi utama (berisi link/dummy menu seperti: Kasir, Riwayat Transaksi, Laporan, Manajemen Menu, Pengaturan).
+   - Menu navigasi ini harus bersifat "collapsible" atau bisa dibuka-tutup/disembunyikan (toggle) agar tidak memakan ruang saat kasir sedang sibuk order.
+   - Menampilkan area profil kasir yang sedang bertugas.
+6. Fitur Ekstra Kasir Modern (Wajib Dieksplorasi)
+   - Tipe Pesanan: Terdapat toggle untuk memilih "Dine-In" (dilengkapi input Nomor Meja) atau "Takeaway".
+   - Catatan Pesanan (Order Notes): Fitur untuk menambahkan catatan khusus pada suatu item (misal: "Ekstra Pedas", "Es Dipisah").
+   - Diskon & Pajak: Elemen antarmuka untuk memasukkan voucher diskon dan menampilkan perhitungan Pajak (PPN).
+
+7. Simulasi Alur Pembayaran (Payment Simulation Flow) - [PENTING]
+   - Rancang UI Modal/Dialog khusus yang interaktif saat tombol "Bayar" ditekan, bukan sekadar kalkulasi langsung.
+   - Opsi "QRIS": Tampilkan dummy antarmuka QR Code yang estetik dengan animasi status "Menunggu Pembayaran...".
+   - Opsi "Kartu Debit/Kredit": Tampilkan ilustrasi mesin EDC atau status "Silakan Gesek/Tap Kartu".
+   - Opsi "Tunai (Cash)": Sediakan Numpad/Keypad Digital interaktif di layar (seperti kalkulator) untuk mengetik nominal dengan cepat, ditambah tombol uang pas/pecahan besar (Rp 50.000, Rp 100.000).
+   - Di setiap metode pembayaran, harus ada tombol "Simulasikan Pembayaran Berhasil" yang jika diklik baru akan mengeluarkan desain Struk/Tanda Terima.
+
+8. Desain Multi-Halaman (Views Berbeda) - [SANGAT PENTING]
+   - Aplikasi ini TIDAK BOLEH hanya terdiri dari 1 halaman layar penuh. Tolong rancang antarmuka yang memiliki tab/menu navigasi untuk berpindah ke HALAMAN/VIEW yang BERBEDA.
+   - Halaman 1 (Main POS / Order): Halaman utama kasir yang berisi daftar menu, pencarian, dan keranjang pesanan.
+   - Halaman 2 (Pengecekan Kursi / Manajemen Meja): Desain di halaman terpisah khusus untuk melihat visualisasi Denah Meja (Floor Plan). Berisi grid visual status meja untuk mengecek kursi kosong secara interaktif (Hijau: Kosong, Merah: Terisi, Kuning: Reservasi).
+   - Halaman 3 (Riwayat Transaksi): Desain di halaman terpisah khusus untuk melihat "Riwayat/Histori Transaksi". Berisi daftar riwayat order, status pembayaran, dan opsi untuk melihat/cetak ulang struk lama.
+   - Halaman 4 (Laporan Keuangan): Desain di halaman terpisah khusus untuk "Laporan Pendapatan/Keuangan". Berisi ringkasan metrik (Total Pendapatan hari ini, Jumlah Transaksi), grafik penjualan sederhana (bar/line chart), dan daftar menu paling laris (Best Sellers).
+   - Halaman 5 (Kelola Menu / Inventory): Desain di halaman terpisah khusus untuk "Manajemen Menu". Berisi tabel/daftar menu lengkap dengan antarmuka untuk fitur Tambah Menu Baru, Edit (harga/gambar/status ketersediaan), dan Hapus menu.
+   - Halaman 6 (Database Pelanggan / CRM): Desain di halaman terpisah khusus untuk melihat "Data & Riwayat Pelanggan". Berisi daftar pelanggan langganan (loyalty members), info detail profil, riwayat/tracking pembelian tiap pelanggan, dan akumulasi poin.
+
+Syarat Teknis Implementasi:
+- Desain harus responsif (bisa beradaptasi dari layar Mobile kecil hingga layar Desktop/Tablet lebar).
+- Hasilkan kode Front-End lengkap (HTML, CSS framework/custom, dan Vanilla JavaScript).
+- Logika JavaScript harus benar-benar berfungsi (termasuk fungsi Javascript untuk BERPINDAH HALAMAN / SWITCH VIEW tanpa reload, sistem keranjang, kalkulasi checkout berjalan normal).
+- Buatlah data awal (dummy products) di dalam script, contoh: Sate Kambing (Harga 30rb), Nasi Goreng, Es Kopi, dll.

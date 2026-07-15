@@ -1,0 +1,70 @@
+# PRD (Product Requirements Document) - Aplikasi Kasir Rumah Makan
+
+## 1. Urgensi (Problem Statement)
+Pencatatan pesanan manual di rumah makan sering menimbulkan human error (salah hitung total belanja atau kembalian), antrean panjang saat jam sibuk, dan sulitnya pemilik melacak profitabilitas secara instan.
+
+## 2. Solusi & Tujuan
+- Solusi: Membangun sistem Point of Sale (POS) Kasir berbasis web (single-page) yang cepat, responsif, dan otomatis menghitung total pesanan serta estimasi keuntungan.
+- Tujuan: Mengotomatisasi proses checkout, mencetak struk digital, dan memberikan transparansi laba secara instan tanpa perlu sistem backend (dashboard) yang rumit.
+
+## 3. Manfaat
+- Mempercepat proses pelayanan pelanggan di kasir.
+- Meminimalisir kesalahan perhitungan (zero error) untuk kembalian.
+- Membantu pemilik usaha mengetahui estimasi keuntungan kotor secara real-time dari setiap transaksi.
+
+## 4. Mekanisme Penggunaan (User Stories)
+1. Sebagai kasir, saya ingin melihat daftar menu makanan dan minuman beserta gambarnya, agar saya bisa memilih pesanan pelanggan dengan cepat.
+2. Sebagai kasir, saya ingin mengklik item menu untuk menambahkannya ke keranjang pesanan (cart) di panel sebelah kanan.
+3. Sebagai kasir, saya ingin bisa mengatur jumlah (quantity) setiap item di keranjang.
+4. Sebagai sistem, saya akan otomatis menghitung Total Harga dan Estimasi Keuntungan dari keseluruhan pesanan tersebut.
+5. Sebagai kasir, saya ingin memasukkan jumlah uang tunai yang dibayar pelanggan, sehingga sistem otomatis menghitung uang kembalian.
+6. Sebagai kasir, saya ingin menekan tombol "Bayar & Cetak Struk", agar sistem memunculkan popup struk digital (Smart Receipt) yang rapi ala kertas printer kasir.
+
+## 5. Daftar Menu & Data (Implementation Decisions)
+Untuk merealisasikan fitur "Perhitungan Keuntungan" yang diminta dosen, setiap menu memiliki Harga Jual dan Harga Modal (HPP).
+
+**Makanan:**
+1. Sate Kambing (Jual: Rp 30.000 | Modal: Rp 20.000)
+2. Ayam Panggang (Jual: Rp 25.000 | Modal: Rp 15.000)
+3. Ayam Geprek (Jual: Rp 20.000 | Modal: Rp 12.000)
+4. Nasi Goreng (Jual: Rp 18.000 | Modal: Rp 10.000)
+5. Pecel Lele (Jual: Rp 15.000 | Modal: Rp 9.000)
+
+**Minuman:**
+1. Air Mineral (Jual: Rp 5.000 | Modal: Rp 2.000)
+2. Milo (Jual: Rp 8.000 | Modal: Rp 4.000)
+3. Chocolatos (Jual: Rp 8.000 | Modal: Rp 4.000)
+4. Es Teh (Jual: Rp 5.000 | Modal: Rp 2.000)
+5. Es Kopi (Jual: Rp 10.000 | Modal: Rp 5.000)
+
+*(Catatan: Harga Modal disembunyikan dari UI utama, namun dieksekusi oleh sistem di belakang layar untuk memunculkan angka "Total Keuntungan").*
+
+## 6. Out of Scope (Di Luar Cakupan - Sesuai Permintaan Klien)
+- Tidak ada halaman Dashboard/Admin terpisah.
+- Tidak ada sistem login/autentikasi (langsung halaman kasir).
+
+====================================================================
+PROMPT UNTUK UI GENERATOR (STITCH / V0 / DLL)
+====================================================================
+Copy paste teks di bawah ini ke dalam AI UI Generator Anda:
+
+"Buatkan saya halaman antarmuka Kasir (Point of Sale) rumah makan yang sangat modern, bersih, dan premium. Gunakan tema warna yang cerah dan menggugah selera (kombinasi putih, abu-abu muda, dan aksen oranye atau merah). UI dibagi menjadi 2 panel utama:
+
+PANEL KIRI (Area Menu - 70% width):
+- Header/Judul aplikasi di bagian atas.
+- Kategori filter berupa tombol (Semua, Makanan, Minuman).
+- Grid layout untuk daftar menu. Setiap card menu harus berisi: Gambar real/foto makanan (gunakan placeholder image beresolusi tinggi), Nama Menu, dan Harga.
+- Daftar Makanan: Sate Kambing (30k), Ayam Panggang (25k), Ayam Geprek (20k), Nasi Goreng (18k), Pecel Lele (15k).
+- Daftar Minuman: Air Mineral (5k), Milo (8k), Chocolatos (8k), Es Teh (5k), Es Kopi (10k).
+- Saat card menu diklik, beri efek interaksi (hover/click) yang halus.
+
+PANEL KANAN (Area Keranjang / Cart - 30% width):
+- Daftar pesanan yang dipilih (menampilkan nama item, jumlah dengan tombol +/- untuk menambah/mengurangi, dan subtotal per item).
+- Ringkasan biaya di bawahnya: Subtotal, dan Total Bayar.
+- Berikan satu teks kecil berwarna hijau bergaya badge bertuliskan "Estimasi Profit: [nominal]" (ini untuk perhitungan keuntungan).
+- Input field untuk "Uang Tunai" (jumlah uang yang dibayar pelanggan).
+- Teks tebal untuk menampilkan "Kembalian".
+- Tombol besar di bagian paling bawah: "Bayar & Cetak Struk".
+
+MODAL STRUK (Smart Receipt):
+- Buat juga desain modal/popup elegan yang muncul jika tombol "Bayar & Cetak Struk" diklik. Modal ini berisi desain struk ala printer thermal kertas putih panjang. Di dalam struk terdapat rincian pesanan, total belanja, uang tunai, kembalian, tanggal transaksi, dan ucapan terima kasih di bawahnya."
